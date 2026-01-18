@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Diagnostica - Clinical Diagnostic Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ad Diagnostica</h1>
+            <p class="subtitle">AI-Powered Clinical Decision Support</p>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Panel: Patient Input -->
+            <div class="input-panel">
+                <section class="section">
+                    <h2>Patient Demographics</h2>
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" min="0" max="120" placeholder="Years">
+                    </div>
+                    <div class="form-group">
+                        <label for="sex">Sex:</label>
+                        <select id="sex">
+                            <option value="">Select...</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ethnicity">Ethnicity (Optional):</label>
+                        <select id="ethnicity">
+                            <option value="">Select...</option>
+                            <option value="caucasian">Caucasian</option>
+                            <option value="african-american">African American</option>
+                            <option value="hispanic">Hispanic/Latino</option>
+                            <option value="asian">Asian</option>
+                            <option value="native-american">Native American</option>
+                            <option value="pacific-islander">Pacific Islander</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>History of Present Illness</h2>
+                    <textarea id="hpi" rows="6" placeholder="Enter chief complaint and history of present illness..."></textarea>
+                </section>
+
+                <section class="section">
+                    <h2>Past Medical History</h2>
+                    <textarea id="pmh" rows="4" placeholder="Enter past medical history, medications, allergies..."></textarea>
+                </section>
+
+                <section class="section physical-exam-section">
+                    <h2>Physical Examination</h2>
+                    <p class="instructions">Left-click: Positive finding | Right-click: Negative finding</p>
+
+                    <div class="exam-category">
+                        <h3>Vital Signs</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="tachycardia">Tachycardia</div>
+                            <div class="exam-item" data-finding="bradycardia">Bradycardia</div>
+                            <div class="exam-item" data-finding="hypertension">Hypertension</div>
+                            <div class="exam-item" data-finding="hypotension">Hypotension</div>
+                            <div class="exam-item" data-finding="fever">Fever</div>
+                            <div class="exam-item" data-finding="hypothermia">Hypothermia</div>
+                            <div class="exam-item" data-finding="tachypnea">Tachypnea</div>
+                            <div class="exam-item" data-finding="hypoxia">Hypoxia</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-category">
+                        <h3>General</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="appears-ill">Appears ill</div>
+                            <div class="exam-item" data-finding="diaphoretic">Diaphoretic</div>
+                            <div class="exam-item" data-finding="jaundice">Jaundice</div>
+                            <div class="exam-item" data-finding="pale">Pale</div>
+                            <div class="exam-item" data-finding="cyanotic">Cyanotic</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-category">
+                        <h3>HEENT</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="pupil-abnormality">Pupil abnormality</div>
+                            <div class="exam-item" data-finding="conjunctival-injection">Conjunctival injection</div>
+                            <div class="exam-item" data-finding="pharyngeal-erythema">Pharyngeal erythema</div>
+                            <div class="exam-item" data-finding="tonsillar-exudate">Tonsillar exudate</div>
+                            <div class="exam-item" data-finding="neck-stiffness">Neck stiffness</div>
+                            <div class="exam-item" data-finding="lymphadenopathy">Lymphadenopathy</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-category">
+                        <h3>Cardiovascular</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="irregular-rhythm">Irregular rhythm</div>
+                            <div class="exam-item" data-finding="murmur">Murmur</div>
+                            <div class="exam-item" data-finding="jvd">JVD</div>
+                            <div class="exam-item" data-finding="peripheral-edema">Peripheral edema</div>
+                            <div class="exam-item" data-finding="diminished-pulses">Diminished pulses</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-category">
+                        <h3>Respiratory</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="respiratory-distress">Respiratory distress</div>
+                            <div class="exam-item" data-finding="wheezing">Wheezing</div>
+                            <div class="exam-item" data-finding="rales">Rales/Crackles</div>
+                            <div class="exam-item" data-finding="rhonchi">Rhonchi</div>
+                            <div class="exam-item" data-finding="decreased-breath-sounds">Decreased breath sounds</div>
+                            <div class="exam-item" data-finding="stridor">Stridor</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-category">
+                        <h3>Abdominal</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="distension">Distension</div>
+                            <div class="exam-item" data-finding="tenderness-ruq">Tenderness RUQ</div>
+                            <div class="exam-item" data-finding="tenderness-luq">Tenderness LUQ</div>
+                            <div class="exam-item" data-finding="tenderness-rlq">Tenderness RLQ</div>
+                            <div class="exam-item" data-finding="tenderness-llq">Tenderness LLQ</div>
+                            <div class="exam-item" data-finding="tenderness-epigastric">Tenderness epigastric</div>
+                            <div class="exam-item" data-finding="rebound-tenderness">Rebound tenderness</div>
+                            <div class="exam-item" data-finding="guarding">Guarding</div>
+                            <div class="exam-item" data-finding="murphy-sign">Murphy's sign</div>
+                            <div class="exam-item" data-finding="mcburney-sign">McBurney's sign</div>
+                            <div class="exam-item" data-finding="absent-bowel-sounds">Absent bowel sounds</div>
+                            <div class="exam-item" data-finding="hyperactive-bowel-sounds">Hyperactive bowel sounds</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-category">
+                        <h3>Neurological</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="altered-mental-status">Altered mental status</div>
+                            <div class="exam-item" data-finding="focal-weakness">Focal weakness</div>
+                            <div class="exam-item" data-finding="sensory-deficit">Sensory deficit</div>
+                            <div class="exam-item" data-finding="abnormal-reflexes">Abnormal reflexes</div>
+                            <div class="exam-item" data-finding="ataxia">Ataxia</div>
+                            <div class="exam-item" data-finding="tremor">Tremor</div>
+                            <div class="exam-item" data-finding="seizure-activity">Seizure activity</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-category">
+                        <h3>Musculoskeletal</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="joint-swelling">Joint swelling</div>
+                            <div class="exam-item" data-finding="joint-erythema">Joint erythema</div>
+                            <div class="exam-item" data-finding="limited-rom">Limited ROM</div>
+                            <div class="exam-item" data-finding="tenderness-palpation">Tenderness on palpation</div>
+                            <div class="exam-item" data-finding="deformity">Deformity</div>
+                        </div>
+                    </div>
+
+                    <div class="exam-category">
+                        <h3>Skin</h3>
+                        <div class="exam-items">
+                            <div class="exam-item" data-finding="rash">Rash</div>
+                            <div class="exam-item" data-finding="petechiae">Petechiae</div>
+                            <div class="exam-item" data-finding="purpura">Purpura</div>
+                            <div class="exam-item" data-finding="lesions">Lesions</div>
+                            <div class="exam-item" data-finding="urticaria">Urticaria</div>
+                        </div>
+                    </div>
+                </section>
+
+                <button id="generateDiagnosis" class="btn btn-primary">Generate Diagnosis</button>
+            </div>
+
+            <!-- Right Panel: Diagnosis Output -->
+            <div class="output-panel">
+                <section class="section diagnosis-section">
+                    <h2>Ad Diagnostica</h2>
+                    <div id="diagnosisLoading" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing clinical data...</p>
+                    </div>
+                    <div id="diagnosisList" class="diagnosis-list">
+                        <p class="placeholder">Enter patient information and generate diagnosis to see results</p>
+                    </div>
+                </section>
+
+                <div id="nextStepsContainer" class="hidden">
+                    <button id="nextStepsBtn" class="btn btn-secondary">Next Steps</button>
+                </div>
+
+                <section id="diagnosticStudiesSection" class="section diagnostic-studies-section hidden">
+                    <h2>Recommended Diagnostic Workup</h2>
+                    <div id="studiesLoading" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Generating recommendations...</p>
+                    </div>
+                    <div id="diagnosticStudies"></div>
+
+                    <div class="studies-input-section">
+                        <h3>Enter Study Results</h3>
+                        <textarea id="studyResults" rows="6" placeholder="Enter laboratory values, imaging findings, and other diagnostic study results..."></textarea>
+                        <button id="updateDiagnosisBtn" class="btn btn-primary">Update Diagnosis</button>
+                    </div>
+                </section>
+
+                <section id="updatedDiagnosisSection" class="section hidden">
+                    <h2>Updated Ad Diagnostica</h2>
+                    <div id="updatedDiagnosisLoading" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Refining diagnosis...</p>
+                    </div>
+                    <div id="updatedDiagnosisList" class="diagnosis-list"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

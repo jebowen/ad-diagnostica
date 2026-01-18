@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment variables - DO NOT COMMIT
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Optional: Uncomment if you want to ignore the server.js file with API key
+# server.js
