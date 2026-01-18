@@ -1,4 +1,4 @@
-# Ad Diagnostica - Clinical Diagnostic Interface
+# Diagnostica - Clinical Diagnostic Interface
 
 An AI-powered web interface for emergency medicine clinicians to generate differential diagnoses and diagnostic workup recommendations using Claude AI.
 
@@ -74,7 +74,7 @@ An AI-powered web interface for emergency medicine clinicians to generate differ
 
    You should see:
    ```
-   ✅ Ad Diagnostica Server Running!
+   ✅ Diagnostica Server Running!
    📡 Server: http://localhost:3000
    🏥 Open http://localhost:3000/index.html in your browser
    ```
@@ -125,7 +125,7 @@ Physical exam categories include:
 
 1. Click the **"Generate Diagnosis"** button
 2. Wait for Claude to analyze the clinical data
-3. Review the **Ad Diagnostica** - top 10 differential diagnoses with rationale
+3. Review the **Diagnostica** - top 10 differential diagnoses with rationale
 
 ### Step 4: Get Next Steps Recommendations
 

@@ -81,7 +81,7 @@ app.post('/api/claude', async (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`\n✅ Ad Diagnostica Server Running!`);
+    console.log(`\n✅ Diagnostica Server Running!`);
     console.log(`📡 Server: http://localhost:${PORT}`);
     console.log(`🏥 Open http://localhost:${PORT}/index.html in your browser\n`);
 });
